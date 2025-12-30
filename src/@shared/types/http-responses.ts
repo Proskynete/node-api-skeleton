@@ -4,11 +4,6 @@
  */
 
 // Health Check Types
-export interface HealthResponse {
-  status: string;
-  timestamp: string;
-}
-
 export interface HealthCheck {
   name: string;
   status: "healthy" | "unhealthy";
