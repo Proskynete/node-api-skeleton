@@ -280,6 +280,7 @@ npm run test:coverage
 **Test Suites**: 244 tests across all layers
 
 **Coverage**:
+
 - Statements: 98.42% ✅
 - Branches: 84.00% ✅
 - Functions: 96.87% ✅
@@ -288,6 +289,7 @@ npm run test:coverage
 **Coverage Thresholds**: 80% for branches, functions, lines, statements
 
 **Test Files**:
+
 - Domain Events: `DomainEvent.spec.ts`, `GreetingCreatedEvent.spec.ts`
 - Event Handlers: `GreetingCreatedEventHandler.spec.ts`
 - Event Publisher: `InMemoryDomainEventPublisher.spec.ts`
@@ -299,6 +301,7 @@ npm run test:coverage
 
 **Infrastructure Exclusion**:
 Infrastructure layer (controllers, middlewares, plugins, route loaders) is excluded from unit test coverage as it's covered by integration/E2E tests. This aligns with Hexagonal Architecture principles:
+
 - Domain + Application layers: Unit tested (98%+ coverage)
 - Infrastructure layer: Integration tested
 
@@ -442,8 +445,18 @@ Available at `/metrics`:
 
 Interactive API docs available at:
 
-- **Swagger UI**: `http://localhost:3000/docs`
-- **OpenAPI JSON**: `http://localhost:3000/docs/json`
+- **Swagger UI**: `http://localhost:3000/docs` - Classic OpenAPI documentation interface
+- **Scalar API Reference**: `http://localhost:3000/reference` - Modern, beautiful API reference with enhanced UX
+- **OpenAPI JSON**: `http://localhost:3000/docs/json` - Raw OpenAPI specification
+
+**Scalar Features**:
+
+- 🎨 Beautiful, modern UI with dark mode support
+- 🚀 Try-it-out functionality with real-time requests
+- 📱 Responsive design for mobile and desktop
+- 🔍 Advanced search and filtering
+- 📖 Better code examples in multiple languages
+- ⚡ Fast, lightweight, and highly customizable
 
 ## Docker
 
@@ -723,7 +736,7 @@ The project uses a **modular GitHub Actions architecture** with 11 specialized w
 ### Core Workflows
 
 1. **CI (Continuous Integration)** - `.github/workflows/ci.yml`
-   - Runs on push and PR to main/feat/** branches
+   - Runs on push and PR to main/feat/\*\* branches
    - Matrix testing across Ubuntu, macOS, Windows
    - Build → Test → Coverage
    - Uses custom reusable action (`.github/actions/setup-node`)
@@ -786,6 +799,7 @@ The project uses a **modular GitHub Actions architecture** with 11 specialized w
 ### Dependency Management
 
 **Dependabot** - `.github/dependabot.yml`
+
 - Daily updates for npm and GitHub Actions
 - Conventional commit messages
 - Auto-labeling: 📦 Dependencies, 🚀 CI/CD
@@ -793,6 +807,7 @@ The project uses a **modular GitHub Actions architecture** with 11 specialized w
 ### Custom Reusable Action
 
 **Setup Node** - `.github/actions/setup-node/action.yml`
+
 - DRY principle - centralized Node.js setup
 - Node 24.x + npm caching + dependency installation
 - Used by ci.yml and lint.yml

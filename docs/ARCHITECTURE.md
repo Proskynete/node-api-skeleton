@@ -437,6 +437,7 @@ describe("GetGreetingUseCase", () => {
 ```
 
 **Run:**
+
 ```bash
 npm run test:unit
 ```
@@ -457,6 +458,7 @@ describe("GET /api/v1/greetings", () => {
 ```
 
 **Run:**
+
 ```bash
 npm run test:integration
 npm run test:e2e
@@ -467,6 +469,7 @@ npm run test:e2e
 Validate infrastructure adapters according to Hexagonal Architecture principles using **Pact Foundation**:
 
 **Provider Tests** - Validate HTTP Inbound Adapters (Controllers):
+
 ```typescript
 describe("Pact Provider - HTTP Inbound Adapter", () => {
   it("should verify controllers fulfill consumer contracts", async () => {
@@ -481,21 +484,25 @@ describe("Pact Provider - HTTP Inbound Adapter", () => {
 ```
 
 **Consumer Tests** - Validate HTTP Outbound Adapters (API Clients):
+
 - Reference documentation available in `docs/guides/contract-testing-consumer.md`
 - Only applicable when consuming external HTTP APIs
 
 **What Contract Tests Validate:**
+
 - ✅ HTTP Inbound Adapters (controllers, routes)
 - ✅ HTTP Outbound Adapters (API clients, if they exist)
 - ❌ Business logic (use unit tests)
 - ❌ Use cases (use integration tests)
 
 **Run:**
+
 ```bash
 npm run test:contract
 ```
 
 **Documentation:**
+
 - [Provider Tests Guide](./guides/contract-testing-provider.md)
 - [Consumer Tests Guide](./guides/contract-testing-consumer.md)
 - [Contract Testing README](../test/contract/README.md)
@@ -516,10 +523,10 @@ export default function () {
 
 export const options = {
   stages: [
-    { duration: "30s", target: 20 },  // Ramp up
-    { duration: "1m", target: 50 },   // Stay at 50 users
+    { duration: "30s", target: 20 }, // Ramp up
+    { duration: "1m", target: 50 }, // Stay at 50 users
     { duration: "30s", target: 100 }, // Peak load
-    { duration: "30s", target: 0 },   // Ramp down
+    { duration: "30s", target: 0 }, // Ramp down
   ],
   thresholds: {
     http_req_duration: ["p(95)<500", "p(99)<1000"],
@@ -543,6 +550,7 @@ npm run test:performance:load
 ```
 
 **Features:**
+
 - 🔍 Auto-discovers all k6 test files
 - 📊 Runs tests sequentially with detailed output
 - ✨ Colored console output
@@ -553,18 +561,19 @@ npm run test:performance:load
 Simply create a new `*.k6.js` file in `test/performance/` - no need to update package.json.
 
 **Documentation:**
+
 - [Performance Testing README](../test/performance/README.md)
 - [Test Runner Script](../scripts/README.md)
 
 ### Test Hierarchy
 
-| Test Type | Layer | Tool | What to Test |
-|-----------|-------|------|--------------|
-| **Unit** | Domain + Application | Vitest | Entities, Value Objects, Use Cases |
-| **Integration** | Infrastructure | Vitest + Supertest | HTTP endpoints, repositories |
-| **Contract** | Infrastructure | Pact | HTTP adapters (inbound/outbound) |
-| **E2E** | Full Stack | Vitest + Supertest | Complete user flows |
-| **Performance** | Full Stack | k6 | Load, stress, spike testing |
+| Test Type       | Layer                | Tool               | What to Test                       |
+| --------------- | -------------------- | ------------------ | ---------------------------------- |
+| **Unit**        | Domain + Application | Vitest             | Entities, Value Objects, Use Cases |
+| **Integration** | Infrastructure       | Vitest + Supertest | HTTP endpoints, repositories       |
+| **Contract**    | Infrastructure       | Pact               | HTTP adapters (inbound/outbound)   |
+| **E2E**         | Full Stack           | Vitest + Supertest | Complete user flows                |
+| **Performance** | Full Stack           | k6                 | Load, stress, spike testing        |
 
 ## Observability
 

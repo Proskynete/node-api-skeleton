@@ -16,6 +16,7 @@ Production applications require comprehensive observability to:
 - Integrate with monitoring platforms (Grafana, Datadog, etc.)
 
 We needed an observability solution that would provide:
+
 - Structured logging
 - Metrics collection
 - Health check endpoints
@@ -83,7 +84,7 @@ We will implement a comprehensive observability stack consisting of:
 export class WinstonLogger implements ILogger {
   private logger: winston.Logger;
 
-  constructor(level: string = 'info') {
+  constructor(level: string = "info") {
     this.logger = winston.createLogger({
       level,
       format: winston.format.combine(
@@ -94,11 +95,11 @@ export class WinstonLogger implements ILogger {
       transports: [
         new winston.transports.Console(),
         new winston.transports.File({
-          filename: 'error.log',
-          level: 'error'
+          filename: "error.log",
+          level: "error",
         }),
         new winston.transports.File({
-          filename: 'combined.log'
+          filename: "combined.log",
         }),
       ],
     });
@@ -112,7 +113,7 @@ export class WinstonLogger implements ILogger {
     this.logger.error(message, {
       error: error?.message,
       stack: error?.stack,
-      ...meta
+      ...meta,
     });
   }
 }
@@ -122,43 +123,20 @@ export class WinstonLogger implements ILogger {
 
 ```typescript
 export const httpRequestDuration = new Histogram({
-  name: 'http_request_duration_seconds',
-  help: 'Duration of HTTP requests in seconds',
-  labelNames: ['method', 'route', 'status_code', 'version'],
+  name: "http_request_duration_seconds",
+  help: "Duration of HTTP requests in seconds",
+  labelNames: ["method", "route", "status_code", "version"],
   buckets: [0.01, 0.05, 0.1, 0.5, 1, 2, 5],
 });
 
 export const httpRequestTotal = new Counter({
-  name: 'http_requests_total',
-  help: 'Total number of HTTP requests',
-  labelNames: ['method', 'route', 'status_code', 'version'],
+  name: "http_requests_total",
+  help: "Total number of HTTP requests",
+  labelNames: ["method", "route", "status_code", "version"],
 });
 ```
 
 ### Health Checks
-
-```typescript
-// Liveness: Is the process alive?
-app.get('/health/live', () => ({
-  status: 'alive',
-  timestamp: new Date().toISOString(),
-}));
-
-// Readiness: Can we serve traffic?
-app.get('/health/ready', async () => {
-  const checks = await Promise.all([
-    checkDatabase(),
-    checkMemory(),
-    checkExternalServices(),
-  ]);
-
-  const allHealthy = checks.every(c => c.healthy);
-  return {
-    status: allHealthy ? 'ready' : 'not ready',
-    checks,
-  };
-});
-```
 
 ## Monitoring Strategy
 

@@ -10,6 +10,8 @@ async function start(): Promise<void> {
       host: "0.0.0.0",
     });
 
+    const baseUrl = `http://localhost:${env.PORT}`;
+
     app.log.info(`
 ╔═══════════════════════════════════════════════════════╗
 ║                                                       ║
@@ -17,7 +19,10 @@ async function start(): Promise<void> {
 ║                                                       ║
 ║   Environment: ${env.NODE_ENV.padEnd(20)}${" ".repeat(17 - env.NODE_ENV.length)}             ║
 ║   Port: ${String(env.PORT).padEnd(27)}${" ".repeat(7 - String(env.PORT).length)}                ║
-║   Health: http://localhost:${env.PORT}/health${" ".repeat(16)}║
+║                                                       ║
+║   Health Checks:                                      ║
+║   - Liveness:  ${baseUrl}/health/live${" ".repeat(Math.max(0, 16 - baseUrl.length))}       ║
+║   - Readiness: ${baseUrl}/health/ready${" ".repeat(Math.max(0, 15 - baseUrl.length))}       ║
 ║                                                       ║
 ╚═══════════════════════════════════════════════════════╝
     `);

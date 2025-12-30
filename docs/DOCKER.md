@@ -43,10 +43,10 @@ docker-compose --profile dev down
 
 The project uses **Docker Compose profiles** to manage different environments in a single file:
 
-| Profile      | Service    | Target       | Hot Reload | Use Case           |
-| ------------ | ---------- | ------------ | ---------- | ------------------ |
-| `production` | `api-prod` | `production` | No         | Production deploy  |
-| `dev`        | `api-dev`  | `development`| Yes        | Local development  |
+| Profile      | Service    | Target        | Hot Reload | Use Case          |
+| ------------ | ---------- | ------------- | ---------- | ----------------- |
+| `production` | `api-prod` | `production`  | No         | Production deploy |
+| `dev`        | `api-dev`  | `development` | Yes        | Local development |
 
 **Benefits**:
 
@@ -259,31 +259,6 @@ sum(rate(http_requests_total{status_code=~"4..|5.."}[5m]))
 sum(rate(http_requests_total[5m])) by (version)
 ```
 
-## Health Checks
-
-The production API container includes built-in health checks:
-
-```yaml
-healthcheck:
-  test: ["CMD", "node", "-e", "...liveness check..."]
-  interval: 30s
-  timeout: 3s
-  retries: 3
-  start_period: 10s
-```
-
-**Check health status**:
-
-```bash
-docker inspect --format='{{json .State.Health}}' node-api-skeleton
-```
-
-**Health states**:
-
-- `starting`: Container starting (grace period)
-- `healthy`: Health check passing
-- `unhealthy`: Health check failing (after retries)
-
 ## Volumes
 
 Persistent data stored in Docker volumes:
@@ -362,9 +337,9 @@ The dev profile mounts source code as volumes for hot reload:
 
 ```yaml
 volumes:
-  - ./src:/app/src:ro        # Source code (read-only)
-  - ./test:/app/test:ro      # Tests (read-only)
-  - /app/node_modules        # Preserve container node_modules
+  - ./src:/app/src:ro # Source code (read-only)
+  - ./test:/app/test:ro # Tests (read-only)
+  - /app/node_modules # Preserve container node_modules
 ```
 
 **How it works**:
@@ -555,10 +530,10 @@ The `prometheus.yml` file configures scraping:
 
 ```yaml
 scrape_configs:
-  - job_name: 'node-api'
+  - job_name: "node-api"
     scrape_interval: 10s
     static_configs:
-      - targets: ['api-prod:3000', 'api-dev:3000']
+      - targets: ["api-prod:3000", "api-dev:3000"]
 ```
 
 ### Available Metrics
@@ -574,22 +549,22 @@ Add alerting rules to `prometheus.yml`:
 
 ```yaml
 rule_files:
-  - 'alerts.yml'
+  - "alerts.yml"
 
 alerting:
   alertmanagers:
     - static_configs:
-        - targets: ['alertmanager:9093']
+        - targets: ["alertmanager:9093"]
 ```
 
 ## Docker Compose Profiles Reference
 
-| Command                                          | Effect                                    |
-| ------------------------------------------------ | ----------------------------------------- |
-| `docker-compose up -d`                           | Starts only Prometheus + Grafana          |
-| `docker-compose --profile dev up -d`             | Starts dev API + infrastructure           |
-| `docker-compose --profile production up -d`      | Starts production API + infrastructure    |
-| `docker-compose --profile dev --profile production up -d` | Starts BOTH APIs (port conflict) |
+| Command                                                   | Effect                                 |
+| --------------------------------------------------------- | -------------------------------------- |
+| `docker-compose up -d`                                    | Starts only Prometheus + Grafana       |
+| `docker-compose --profile dev up -d`                      | Starts dev API + infrastructure        |
+| `docker-compose --profile production up -d`               | Starts production API + infrastructure |
+| `docker-compose --profile dev --profile production up -d` | Starts BOTH APIs (port conflict)       |
 
 **Best Practice**: Use one profile at a time to avoid port conflicts.
 

@@ -358,26 +358,6 @@ max: parseInt(process.env.RATE_LIMIT_MAX || '100'),
 timeWindow: parseInt(process.env.RATE_LIMIT_TIME_WINDOW || '60000'),
 ```
 
-### Add Health Check Dependencies
-
-Update `src/@app/server/health.ts`:
-
-```typescript
-// Add database check
-const dbHealthy = await checkDatabaseConnection();
-
-// Add external service check
-const apiHealthy = await checkExternalAPI();
-
-return {
-  status: dbHealthy && apiHealthy ? "healthy" : "unhealthy",
-  dependencies: {
-    database: dbHealthy ? "up" : "down",
-    externalAPI: apiHealthy ? "up" : "down",
-  },
-};
-```
-
 ## Troubleshooting
 
 ### Tests Failing
