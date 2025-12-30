@@ -12,6 +12,8 @@ import { swaggerUiPlugin } from "@app/server/plugins/swagger-ui.plugin";
 import { env } from "@shared/infrastructure/config/environment";
 import Fastify, { FastifyInstance } from "fastify";
 
+import { apiReferencePlugin } from "./plugins/apireference.plugin";
+
 export async function buildApp(): Promise<FastifyInstance> {
   const app = Fastify({
     logger: {
@@ -37,6 +39,7 @@ export async function buildApp(): Promise<FastifyInstance> {
   await app.register(rateLimitPlugin);
   await app.register(swaggerPlugin);
   await app.register(swaggerUiPlugin);
+  await app.register(apiReferencePlugin);
 
   // Register hooks for Prometheus metrics
   app.addHook("onRequest", onRequestHook);
