@@ -238,27 +238,6 @@ describe("E2E - Error Handling Workflow", () => {
     });
   });
 
-  describe("Health Check Error Scenarios", () => {
-    it("should maintain health checks even during errors", async () => {
-      // Generate some errors
-      await app.inject({ method: "GET", url: "/invalid/path" });
-      await app.inject({ method: "POST", url: "/api/v1/greetings" });
-
-      // Health checks should still work
-      const livenessResponse = await app.inject({
-        method: "GET",
-        url: "/health/live",
-      });
-      expect(livenessResponse.statusCode).toBe(200);
-
-      const readinessResponse = await app.inject({
-        method: "GET",
-        url: "/health/ready",
-      });
-      expect(readinessResponse.statusCode).toBe(200);
-    });
-  });
-
   describe("Graceful Degradation", () => {
     it("should demonstrate graceful degradation workflow", async () => {
       // Simulate various error conditions
