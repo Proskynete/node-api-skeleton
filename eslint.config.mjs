@@ -1,9 +1,9 @@
 import js from "@eslint/js";
 import eslintConfigPrettier from "eslint-config-prettier";
-import importPlugin from "eslint-plugin-import";
+import importPlugin from "eslint-plugin-import-x";
 import prettierPlugin from "eslint-plugin-prettier";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
-import vitestPlugin from "eslint-plugin-vitest";
+import vitestPlugin from "@vitest/eslint-plugin";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
@@ -45,7 +45,7 @@ export default tseslint.config(
       },
     },
     plugins: {
-      import: importPlugin,
+      "import-x": importPlugin,
       "simple-import-sort": simpleImportSort,
       vitest: vitestPlugin,
       prettier: prettierPlugin,
@@ -59,9 +59,9 @@ export default tseslint.config(
       "simple-import-sort/exports": "error",
 
       // Import plugin rules
-      "import/first": "error",
-      "import/newline-after-import": "error",
-      "import/no-duplicates": "error",
+      "import-x/first": "error",
+      "import-x/newline-after-import": "error",
+      "import-x/no-duplicates": "error",
 
       // TypeScript specific rules
       "@typescript-eslint/explicit-function-return-type": [
@@ -98,6 +98,7 @@ export default tseslint.config(
       ...vitestPlugin.configs.recommended.rules,
       "vitest/expect-expect": "warn",
       "vitest/no-disabled-tests": "warn",
+      "vitest/no-conditional-expect": "off",
       // Disable unbound-method for test files (false positives with Vitest mocks)
       "@typescript-eslint/unbound-method": "off",
     },

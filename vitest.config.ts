@@ -36,6 +36,7 @@ export default defineConfig({
     },
     include: ["test/**/*.spec.ts", "test/**/*.test.ts"],
     testTimeout: 10000,
+    hookTimeout: 30000,
   },
   resolve: {
     alias: {

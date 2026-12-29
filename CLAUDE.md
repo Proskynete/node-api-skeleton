@@ -800,7 +800,7 @@ The project uses a **modular GitHub Actions architecture** with 11 specialized w
 
 **Dependabot** - `.github/dependabot.yml`
 
-- Daily updates for npm and GitHub Actions
+- Monthly updates for npm and GitHub Actions, minor/patch bumps grouped into one PR per ecosystem
 - Conventional commit messages
 - Auto-labeling: 📦 Dependencies, 🚀 CI/CD
 
@@ -809,7 +809,7 @@ The project uses a **modular GitHub Actions architecture** with 11 specialized w
 **Setup Node** - `.github/actions/setup-node/action.yml`
 
 - DRY principle - centralized Node.js setup
-- Node 24.x + npm caching + dependency installation
+- Node 26.x + npm caching + dependency installation
 - Used by ci.yml and lint.yml
 
 ### Configuration Files

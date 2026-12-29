@@ -113,8 +113,7 @@ describe("GetGreetingUseCase v2", () => {
 
   describe("execute - error handling", () => {
     it("should handle DomainException from repository", async () => {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-      const domainError: Error = new DomainException("Test error");
+      const domainError: Error = new GreetingFetchException("Test error");
       vi.spyOn(mockRepository, "getGreeting").mockRejectedValue(domainError);
 
       const result = await useCase.execute();

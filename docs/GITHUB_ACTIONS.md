@@ -30,14 +30,14 @@ The project uses a **modular GitHub Actions architecture** following the **Singl
 
 ### Workflow Summary
 
-| Category | Workflows | Purpose |
-|----------|-----------|---------|
-| **Core CI/CD** | 3 | Build, test, lint, security |
-| **Code Quality** | 2 | YAML validation, spell checking |
-| **PR Automation** | 2 | Size labeling, title validation |
-| **Monitoring** | 1 | Docker image size tracking |
-| **Maintenance** | 3 | Stale items, TODO conversion, label sync |
-| **Total** | **11** | Complete automation suite |
+| Category          | Workflows | Purpose                                  |
+| ----------------- | --------- | ---------------------------------------- |
+| **Core CI/CD**    | 3         | Build, test, lint, security              |
+| **Code Quality**  | 2         | YAML validation, spell checking          |
+| **PR Automation** | 2         | Size labeling, title validation          |
+| **Monitoring**    | 1         | Docker image size tracking               |
+| **Maintenance**   | 3         | Stale items, TODO conversion, label sync |
+| **Total**         | **11**    | Complete automation suite                |
 
 ---
 
@@ -84,6 +84,7 @@ The project uses a **modular GitHub Actions architecture** following the **Singl
 **Purpose**: Build, test, and validate code across multiple platforms
 
 **Triggers**:
+
 - Push to `main`, `feat/**` branches
 - Pull requests to `main`
 
@@ -92,10 +93,11 @@ The project uses a **modular GitHub Actions architecture** following the **Singl
 ```yaml
 matrix:
   os: [ubuntu-latest, macos-latest, windows-latest]
-  node-version: [24.x]
+  node-version: [26.x]
 ```
 
 **Jobs**:
+
 1. **Checkout** - Clone repository
 2. **Setup Node.js** - Uses custom reusable action
 3. **Build** - Compile TypeScript with SWC
@@ -113,14 +115,17 @@ matrix:
 **Purpose**: Enforce code quality standards
 
 **Triggers**:
+
 - Push to `main`, `feat/**` branches
 - Pull requests to `main`
 
 **Jobs**:
+
 1. **ESLint** - Check code linting (`npm run lint`)
 2. **Prettier** - Verify code formatting (`npm run format:check`)
 
 **Configuration**:
+
 - ESLint: `eslint.config.js`
 - Prettier: `.prettierrc`
 - Pre-commit hooks: `.lintstagedrc`
@@ -134,15 +139,18 @@ matrix:
 **Purpose**: Security scanning for vulnerable dependencies
 
 **Triggers**:
+
 - Pull request events (opened, synchronize, reopened)
 
 **Features**:
+
 - ✅ Scans PR changes for known vulnerabilities
 - ✅ Blocks PRs with high/critical severity issues
 - ✅ Posts summary comment directly in PR
 - ✅ Checks licensing compliance
 
 **Example Output**:
+
 ```
 🛡️ Dependency Review Summary
 ✅ No vulnerabilities found
@@ -161,16 +169,19 @@ matrix:
 **Purpose**: Validate YAML syntax across all configuration files
 
 **Triggers**:
+
 - Push events affecting `*.yml`, `*.yaml`, `.github/workflows/**`
 
 **Tool**: [yamllint](https://github.com/adrienverge/yamllint)
 
 **Validated Files**:
+
 - GitHub workflow files
 - Docker Compose files
 - Configuration files (`.yamllint.yml`, `dependabot.yml`)
 
 **Configuration**: `.yamllint.yml`
+
 ```yaml
 rules:
   line-length:
@@ -188,12 +199,14 @@ rules:
 **Purpose**: Catch spelling mistakes in code and documentation
 
 **Triggers**:
+
 - Push to `main`, `feat/**` branches
 - Pull requests to `main`
 
 **Tool**: [crate-ci/typos](https://github.com/crate-ci/typos)
 
 **Scanned Paths**:
+
 - `./src` - Source code
 - `./docs` - Documentation
 - `./test` - Test files
@@ -210,11 +223,13 @@ rules:
 **Purpose**: Enforce Conventional Commits format for PR titles
 
 **Triggers**:
+
 - Pull request events (opened, edited, synchronize, reopened)
 
 **Format**: `type(scope): description`
 
 **Valid Types**:
+
 - `feat` - New feature
 - `fix` - Bug fix
 - `docs` - Documentation
@@ -226,6 +241,7 @@ rules:
 - `ci` - CI/CD changes
 
 **Examples**:
+
 ```
 ✅ feat(api): add user authentication endpoint
 ✅ fix(docker): resolve memory leak in container
@@ -235,6 +251,7 @@ rules:
 ```
 
 **Error Handling**:
+
 - Posts sticky comment with error details
 - Links to Conventional Commits specification
 - Auto-deletes comment when fixed
@@ -248,24 +265,27 @@ rules:
 **Purpose**: Auto-label PRs by lines changed, encourage smaller PRs
 
 **Triggers**:
+
 - Pull request events (opened, synchronize, reopened)
 
 **Size Categories**:
 
-| Label | Lines Changed | Emoji |
-|-------|---------------|-------|
-| `🤩 size/xs` | 0-10 | Extra Small |
-| `🥳 size/s` | 11-100 | Small |
-| `😎 size/m` | 101-500 | Medium |
-| `😖 size/l` | 501-1000 | Large |
-| `🤯 size/xl` | 1001+ | Extra Large |
+| Label        | Lines Changed | Emoji       |
+| ------------ | ------------- | ----------- |
+| `🤩 size/xs` | 0-10          | Extra Small |
+| `🥳 size/s`  | 11-100        | Small       |
+| `😎 size/m`  | 101-500       | Medium      |
+| `😖 size/l`  | 501-1000      | Large       |
+| `🤯 size/xl` | 1001+         | Extra Large |
 
 **Features**:
+
 - ⚠️ Warning posted when PR > 1000 lines
 - Ignores lock files and documentation from count
 - Removes old size label when PR is updated
 
 **Ignored Files**:
+
 ```
 package-lock.json
 *.lock
@@ -284,14 +304,17 @@ CHANGELOG.md
 **Purpose**: Track Docker image size changes in PRs
 
 **Triggers**:
+
 - Pull requests to `main` branch
 
 **Process**:
+
 1. **Build base** - Builds image from target branch
 2. **Build PR** - Builds image from PR branch
 3. **Compare** - Posts size comparison comment
 
 **Example Output**:
+
 ```
 🐳 Docker Image Size Comparison
 
@@ -305,6 +328,7 @@ CHANGELOG.md
 ```
 
 **Benefits**:
+
 - Catch image bloat early
 - Visibility into optimization opportunities
 - Encourages multi-stage build practices
@@ -324,18 +348,20 @@ CHANGELOG.md
 **Monitored Ecosystems**:
 
 #### 1. NPM Dependencies
+
 ```yaml
 package-ecosystem: "npm"
 schedule:
   interval: "daily"
 commit-message:
-  prefix: "fix"              # Production deps
+  prefix: "fix" # Production deps
   prefix-development: "chore" # Dev deps
 labels:
   - "📦 Dependencies"
 ```
 
 #### 2. GitHub Actions
+
 ```yaml
 package-ecosystem: "github-actions"
 schedule:
@@ -346,6 +372,7 @@ labels:
 ```
 
 **Features**:
+
 - ✅ Automatic PR creation for updates
 - ✅ Grouped by ecosystem
 - ✅ Conventional commit messages
@@ -363,11 +390,13 @@ labels:
 **Schedule**: Daily at 1:30 AM UTC
 
 **Configuration**:
+
 - **Stale after**: 30 days of inactivity
 - **Close after**: 5 additional days
 - **Exempt labels**: `pinned`, `security`, `work-in-progress`
 
 **Messages**:
+
 ```
 Stale message (day 30):
 "This issue is stale because it has been open 30 days with no activity.
@@ -387,41 +416,50 @@ being marked as stale."
 **Purpose**: Convert code TODOs to GitHub issues automatically
 
 **Triggers**:
+
 - Push to `main` branch
 - Manual trigger (workflow_dispatch)
 
 **Supported Identifiers**:
+
 - `// TODO:` → Label: `todo`
 - `// FIXME:` → Label: `bug`
 - `// HACK:` → Label: `tech-debt`
 
 **Example**:
+
 ```typescript
 // TODO: Add authentication middleware
 export const greetingRoutes = () => {
   // ...
-}
+};
 ```
 
 **Generated Issue**:
-```markdown
+
+````markdown
 ## ✅ Codebase TODO
 
 **File**: src/@contexts/greetings/infrastructure/http/v1/routes/greeting.routes.ts
 **Line**: 12
 
 ### Description
+
 Add authentication middleware
 
 ### Code Snippet
+
 ```typescript
 export const greetingRoutes = () => {
   // ...
-}
+};
 ```
+````
 
 ---
-*This issue was automatically created from a TODO comment in the code.*
+
+_This issue was automatically created from a TODO comment in the code._
+
 ```
 
 **Features**:
@@ -432,12 +470,14 @@ export const greetingRoutes = () => {
 
 **Ignored Paths**:
 ```
+
 .github/workflows/todo-to-issue.yml
 node_modules/**
 dist/**
 build/**
 coverage/**
-```
+
+````
 
 **Location**: `.github/workflows/todo-to-issue.yml`
 
@@ -480,7 +520,7 @@ coverage/**
 - name: "🐛 bug"
   color: "d73a4a"
   description: "Something isn't working"
-```
+````
 
 **Manual Trigger**: Can be triggered manually from GitHub Actions tab
 
@@ -497,17 +537,20 @@ coverage/**
 **Location**: `.github/actions/setup-node/action.yml`
 
 **Steps**:
-1. Setup Node.js 24.x with npm caching
+
+1. Setup Node.js 26.x with npm caching
 2. Install dependencies (`npm ci`)
 3. Verify installation (log versions)
 
 **Benefits**:
+
 - ✅ Change Node version once, applies everywhere
 - ✅ Consistent caching strategy
 - ✅ Faster workflow authoring
 - ✅ Version in one place
 
 **Usage in workflows**:
+
 ```yaml
 steps:
   - uses: actions/checkout@v4
@@ -565,6 +608,7 @@ steps:
 **Purpose**: Configure YAML validation rules
 
 **Key Rules**:
+
 ```yaml
 line-length:
   max: 120
@@ -572,11 +616,12 @@ line-length:
 indentation:
   spaces: 2
 truthy:
-  allowed-values: ['true', 'false', 'on', 'off']
+  allowed-values: ["true", "false", "on", "off"]
 document-start: disable
 ```
 
 **Ignored Paths**:
+
 ```
 node_modules/
 .git/
@@ -594,35 +639,38 @@ coverage/
 ### 1. Workflow Naming Convention
 
 Use emojis + clear descriptive names:
+
 ```yaml
-name: "🐢 Continuous Integration"  # CI
-name: "🔦 Lint"                    # Code quality
-name: "🛡️ Dependency Review"       # Security
-name: "📝 Lint PR Title"           # PR automation
+name: "🐢 Continuous Integration" # CI
+name: "🔦 Lint" # Code quality
+name: "🛡️ Dependency Review" # Security
+name: "📝 Lint PR Title" # PR automation
 ```
 
 ### 2. Trigger Strategy
 
 **Be specific** - only run when needed:
+
 ```yaml
 # Run lint only on code changes
 on:
   push:
     paths:
-      - 'src/**'
-      - 'test/**'
+      - "src/**"
+      - "test/**"
 
 # Run YAML lint only on YAML changes
 on:
   push:
     paths:
-      - '**.yml'
-      - '**.yaml'
+      - "**.yml"
+      - "**.yaml"
 ```
 
 ### 3. Caching Strategy
 
 Use Node.js caching via custom action:
+
 ```yaml
 - uses: ./.github/actions/setup-node
   # ✅ Automatic npm caching included
@@ -631,6 +679,7 @@ Use Node.js caching via custom action:
 ### 4. Security
 
 **Minimal Permissions**: Only grant what's needed
+
 ```yaml
 permissions:
   contents: read
@@ -638,6 +687,7 @@ permissions:
 ```
 
 **Use Secrets**: Never hardcode tokens
+
 ```yaml
 env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -646,15 +696,17 @@ env:
 ### 5. Error Handling
 
 **Sticky Comments**: Reuse same comment instead of spam
+
 ```yaml
 - uses: marocchino/sticky-pull-request-comment@v2
   with:
-    header: pr-title-lint-error  # Unique identifier
+    header: pr-title-lint-error # Unique identifier
     message: |
       Error details...
 ```
 
 **Delete on Success**:
+
 ```yaml
 - if: success()
   uses: marocchino/sticky-pull-request-comment@v2
@@ -666,6 +718,7 @@ env:
 ### 6. Matrix Testing
 
 **Test across platforms** when needed:
+
 ```yaml
 strategy:
   matrix:
@@ -673,6 +726,7 @@ strategy:
 ```
 
 **Conditional Steps**:
+
 ```yaml
 - if: matrix.os == 'ubuntu-latest'
   run: npm run test:coverage
@@ -681,11 +735,12 @@ strategy:
 ### 7. Manual Triggers
 
 **Allow manual workflow execution**:
+
 ```yaml
 on:
   schedule:
     - cron: "30 1 * * *"
-  workflow_dispatch:  # ✅ Adds "Run workflow" button in GitHub UI
+  workflow_dispatch: # ✅ Adds "Run workflow" button in GitHub UI
 ```
 
 ---
@@ -699,6 +754,7 @@ View all workflows: https://github.com/Proskynete/node-api-skeleton/actions
 ### Status Checks
 
 Required status checks for PR merging:
+
 - ✅ Continuous Integration (build + test on all platforms)
 - ✅ Lint & Format Check
 - ✅ Dependency Review
@@ -707,6 +763,7 @@ Required status checks for PR merging:
 ### Badges
 
 Add to README.md:
+
 ```markdown
 [![CI](https://img.shields.io/github/actions/workflow/status/Proskynete/node-api-skeleton/ci.yml?logo=GithubActions&logoColor=fff&label=CI)](https://github.com/Proskynete/node-api-skeleton/actions/workflows/ci.yml)
 
@@ -722,6 +779,7 @@ Add to README.md:
 #### 1. Workflow not triggering
 
 **Check**:
+
 - File is in `.github/workflows/` directory
 - YAML syntax is valid (use `yamllint`)
 - Trigger conditions match (branch names, paths)
@@ -731,9 +789,10 @@ Add to README.md:
 **Error**: `Unable to resolve action ./.github/actions/setup-node`
 
 **Fix**:
+
 ```yaml
 steps:
-  - uses: actions/checkout@v4  # ✅ Must checkout FIRST
+  - uses: actions/checkout@v4 # ✅ Must checkout FIRST
   - uses: ./.github/actions/setup-node
 ```
 
@@ -742,6 +801,7 @@ steps:
 **Error**: `Resource not accessible by integration`
 
 **Fix**: Add permissions to workflow
+
 ```yaml
 permissions:
   contents: read
@@ -753,10 +813,11 @@ permissions:
 **Issue**: Path separators differ
 
 **Fix**: Use cross-platform tools
+
 ```yaml
-- run: npm run build  # ✅ Works on all platforms
+- run: npm run build # ✅ Works on all platforms
 # vs
-- run: ./scripts/build.sh  # ❌ Unix only
+- run: ./scripts/build.sh # ❌ Unix only
 ```
 
 ---
@@ -779,7 +840,7 @@ permissions:
 ```yaml
 - uses: actions/setup-node@v4
   with:
-    node-version: '24.x'  # ✅ Change here only
+    node-version: "26.x" # ✅ Change here only
 ```
 
 All workflows automatically inherit the new version.
@@ -787,10 +848,12 @@ All workflows automatically inherit the new version.
 ### Monitoring Costs
 
 **GitHub Actions minutes**:
+
 - Free tier: 2,000 minutes/month (public repos)
 - Private repos: Varies by plan
 
 **Optimization**:
+
 - Use `paths` filters to skip unnecessary runs
 - Cache dependencies with custom action
 - Use conditional steps (`if:`) for expensive operations
@@ -800,11 +863,13 @@ All workflows automatically inherit the new version.
 ## Resources
 
 ### GitHub Actions Documentation
+
 - [Workflow Syntax](https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions)
 - [Events that trigger workflows](https://docs.github.com/en/actions/reference/events-that-trigger-workflows)
 - [Expressions](https://docs.github.com/en/actions/reference/context-and-expression-syntax-for-github-actions)
 
 ### Tools Used
+
 - [yamllint](https://github.com/adrienverge/yamllint)
 - [crate-ci/typos](https://github.com/crate-ci/typos)
 - [amannn/action-semantic-pull-request](https://github.com/amannn/action-semantic-pull-request)
@@ -814,6 +879,7 @@ All workflows automatically inherit the new version.
 - [alstr/todo-to-issue-action](https://github.com/alstr/todo-to-issue-action)
 
 ### Related Documentation
+
 - [Conventional Commits](https://www.conventionalcommits.org/)
 - [Semantic Versioning](https://semver.org/)
 - [Keep a Changelog](https://keepachangelog.com/)

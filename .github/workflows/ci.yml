@@ -16,7 +16,7 @@ jobs:
       max-parallel: 24
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        node-version: [24.x]
+        node-version: [26.x]
     steps:
       - name: 📚 Checkout git repository
         uses: actions/checkout@v6
@@ -32,4 +32,4 @@ jobs:
 
       - name: 📊 Generate coverage report
         run: npm run test:coverage
-        if: matrix.os == 'ubuntu-latest' && matrix.node-version == '24.x'
+        if: matrix.os == 'ubuntu-latest' && matrix.node-version == '26.x'

@@ -4,7 +4,7 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "monthly"
     commit-message:
       prefix: "fix"
       prefix-development: "chore"
@@ -13,13 +13,28 @@ updates:
     labels:
       - "📦 Dependencies"
     open-pull-requests-limit: 10
+    ignore:
+      # Prisma ORM 8 is a different product (no PrismaClient); stay on ORM 7 until migrated
+      - dependency-name: "prisma"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@prisma/client"
+        update-types: ["version-update:semver-major"]
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
 
   # GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "monthly"
     labels:
       - "📦 Dependencies"
       - "🚀 CI/CD"
     open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns:
+          - "*"

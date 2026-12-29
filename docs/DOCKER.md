@@ -8,7 +8,7 @@ The Docker setup uses:
 
 - **Single `docker-compose.yml`** with profiles for dev/production environments
 - **Single `Dockerfile`** with multi-stage builds (development/production targets)
-- **Node.js 24 Alpine** base image for minimal footprint
+- **Node.js 26 Alpine** base image for minimal footprint
 - **Observability stack**: Prometheus + Grafana
 
 ## Quick Start
@@ -82,7 +82,7 @@ The single `Dockerfile` uses multi-stage builds with different targets:
 ### Development Target
 
 ```dockerfile
-FROM node:24-alpine AS development
+FROM node:26-alpine AS development
 
 # All dependencies (including dev)
 # Hot reload with nodemon
@@ -98,7 +98,7 @@ FROM node:24-alpine AS development
 ### Production Target
 
 ```dockerfile
-FROM node:24-alpine AS production
+FROM node:26-alpine AS production
 
 # Only production dependencies
 # Built with SWC

@@ -1,26 +1,20 @@
 {
   "compilerOptions": {
-    "module": "commonjs",
+    "module": "preserve",
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "target": "es2022",
-    "types": [
-      "node",
-      "vitest/globals"
-    ],
+    "types": ["node", "vitest/globals"],
     "strict": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
     "outDir": "dist",
     "resolveJsonModule": true,
-    "baseUrl": "./src",
     "paths": {
-      "@app/*": ["@app/*"],
-      "@contexts/*": ["@contexts/*"],
-      "@shared/*": ["@shared/*"]
+      "@app/*": ["./src/@app/*"],
+      "@contexts/*": ["./src/@contexts/*"],
+      "@shared/*": ["./src/@shared/*"]
     }
   },
-  "include": [
-    "src/**/*",
-    "test/**/*"
-  ]
+  "include": ["src/**/*", "test/**/*"]
 }
