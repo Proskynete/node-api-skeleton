@@ -1,5 +1,6 @@
 import { HealthCheck, ReadinessResponse } from "@shared/types/http-responses";
 import { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
+import { getHeapStatistics } from "v8";
 
 /**
  * Health Check Routes
@@ -87,17 +88,16 @@ export function registerHealthRoutes(app: FastifyInstance): void {
       const startTime = Date.now();
 
       // Check 1: Memory usage
+      // Compare against the V8 heap limit: heapTotal only reflects memory allocated so far
       const memUsage = process.memoryUsage();
+      const heapLimit = getHeapStatistics().heap_size_limit;
       const heapUsedMB = Math.round(memUsage.heapUsed / 1024 / 1024);
-      const heapTotalMB = Math.round(memUsage.heapTotal / 1024 / 1024);
+      const heapLimitMB = Math.round(heapLimit / 1024 / 1024);
       const memCheck: HealthCheck = {
         name: "memory",
-        status:
-          memUsage.heapUsed < memUsage.heapTotal * 0.9
-            ? "healthy"
-            : "unhealthy",
+        status: memUsage.heapUsed < heapLimit * 0.9 ? "healthy" : "unhealthy",
         responseTime: Date.now() - startTime,
-        message: `Heap used: ${heapUsedMB}MB / ${heapTotalMB}MB`,
+        message: `Heap used: ${heapUsedMB}MB / ${heapLimitMB}MB`,
       };
       checks.push(memCheck);
 
